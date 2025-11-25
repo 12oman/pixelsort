@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASDF Pixel Sort</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ASDF Pixel Sort</h1>
+        <p class="credit">Kim Asendorf | 2010 | <a href="http://kimasendorf.com" target="_blank">kimasendorf.com</a></p>
+    </header>
+
+    <div class="main-layout">
+        <aside class="controls">
+            <div class="control-section">
+                <input type="file" id="imageUpload" accept="image/*">
+            </div>
+
+            <div class="control-section">
+                <label for="mode">mode</label>
+                <select id="mode">
+                    <option value="0">white</option>
+                    <option value="1">black</option>
+                    <option value="2" selected>bright</option>
+                    <option value="3">dark</option>
+                </select>
+            </div>
+
+            <div class="control-section">
+                <label for="loops">loops</label>
+                <input type="number" id="loops" value="1" min="1" max="10">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-section">
+                <label for="whiteValue">white</label>
+                <input type="number" id="whiteValue" value="-12345678">
+            </div>
+
+            <div class="control-section">
+                <label for="blackValue">black</label>
+                <input type="number" id="blackValue" value="-3456789">
+            </div>
+
+            <div class="control-section">
+                <label for="brightValue">bright</label>
+                <input type="range" id="brightValue" min="0" max="255" value="127">
+                <span id="brightValueDisplay">127</span>
+            </div>
+
+            <div class="control-section">
+                <label for="darkValue">dark</label>
+                <input type="range" id="darkValue" min="0" max="255" value="223">
+                <span id="darkValueDisplay">223</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="button-group">
+                <button id="sortBtn" disabled>sort</button>
+                <button id="resetBtn" disabled>reset</button>
+                <button id="downloadBtn" disabled>save</button>
+            </div>
+
+            <div id="status"></div>
+        </aside>
+
+        <main class="canvas-container">
+            <canvas id="canvas"></canvas>
+        </main>
+    </div>
+
+    <script src="pixelsort.js"></script>
+</body>
+</html>
